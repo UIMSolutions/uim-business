@@ -1,6 +1,6 @@
 # Retirement inventory: uim-business
 
-**Status: selected domain migrations merged; final retirement verification in progress.**
+**Status: active development retired; read-only archival is ready.**
 
 Source baseline: [master 2d761bfc](https://github.com/UIMSolutions/uim-business/tree/2d761bfc21caedabecf93066f8633f996f63887b). The inventory covers all 100 D modules and the DUB manifest. The old package depended on sibling source trees and vibe-d 0.9.5. Much of its content consists of generic CRUD mixin skeletons and commented field notes. Do not copy old UUID-only/global repositories, incomplete GET/exists methods, or unscoped REST interfaces into the maintained architecture.
 
@@ -10,11 +10,27 @@ Source baseline: [master 2d761bfc](https://github.com/UIMSolutions/uim-business/
 - [Neko ERP #22](https://github.com/UIMSolutions/neko-erp/pull/22) — merged as `bc8e08a16192efec6667be1a0ec207258b77cbe0`. Lead, Opportunity, calculation-only InvoiceDraft, shared operational currency policy and regression tests. Kernel and UIM candidate PR workflows passed.
 - Foundation and Framework: reuse current typed identifiers, EMF, entity/service/repository infrastructure. No additional generic legacy code is required in this batch.
 
-All relevant pre-merge main workflows also passed. Post-merge main CI and consumer checks are separate gates.
+All relevant pre-merge and post-merge Main-CI gates passed. On 2026-12-26 the exact merged Domains revision and the subsequent Domains main `fae970c109b6c0a9760adbb8fa203e42d677741c` each passed eight workflows. ERP main `bc8e08a16192efec6667be1a0ec207258b77cbe0` passed [Kernel validation](https://github.com/UIMSolutions/neko-erp/actions/runs/51943355072) and [Private UIM candidate validation](https://github.com/UIMSolutions/neko-erp/actions/runs/51943355075). Kernel steps include native build, PostgreSQL and restricted HTTP integration, historical inventory upgrade, backup/restore and container smoke tests.
 
 ## Dependency and source audit
 
 105 DUB manifests/selection files from UIM Foundation (17), Framework (18), Domains (18), Developer (1), Neko ERP (2), Neko Platform (3), Neko Data Foundation (1), vibe-odata (6), vibe-desktop (37), and bwi-pfm (2, formerly cloud-pfm) were checked at the inspected revisions. None contained a literal `uim-business` or `uim.business` reference. Neko AI Foundation then had no DUB manifest. No identical D blob was found in the prior tree comparison of Foundation, Framework, Domains, ERP and Platform.
+
+Final audit on 2026-12-26: full untruncated path inventories of 11 successor repositories (5,736 tracked files, 2,985 D modules; paths only), plus contents of 105 DUB manifests/selection files and 60 CI/deployment/script files at the following pinned heads. No literal `uim-business`, `uim.business`, or `uim/business` reference appeared in those 165 files; no vendored legacy-named path or Git submodule reference was found in the trees. The two matching paths are migration documentation in Domains and ERP.
+
+| Successor | Audited revision | DUB files | CI/deployment/script files |
+| --- | --- | ---: | ---: |
+| bwi-pfm | `aa341e889bd51580388892d7e94ff3e1d562e630` | 2 | 3 |
+| neko-ai-foundation | `376d65b05aefe500c2e40ea72b1021a4de7c93cb` | 0 | 0 |
+| neko-data-foundation | `c32da620bf6c519958ce326ded830aa86656bfc0` | 1 | 1 |
+| neko-erp | `bc8e08a16192efec6667be1a0ec207258b77cbe0` | 2 | 18 |
+| neko-platform | `83b01e618b9df34d4ba3cb1505403a0ccb92f151` | 3 | 7 |
+| uim-developer | `4d9307e415858a9e091ee743a0ec27a1012508a6` | 1 | 2 |
+| uim-domains | `fae970c109b6c0a9760adbb8fa203e42d677741c` | 18 | 8 |
+| uim-foundation | `f6e8b775b67269180d03bf631e9868840a90073b` | 17 | 2 |
+| uim-framework | `dddb32f2b801708be11cb01ba1b6078a54b4cdb4` | 18 | 17 |
+| vibe-desktop | `8d286f25340d75191f664756206b2edb7cc647de` | 37 | 1 |
+| vibe-odata | `6f4b778b675a35ec88d1875746839a3cecda9e0e` | 6 | 1 |
 
 This is not proof of zero source-level consumers. GitHub code search failed to find a known control match in the legacy repository, so repository-wide import search remains inconclusive. External DUB consumers, old branches/deployments and unrelated legacy repositories have not been exhaustively checked.
 
@@ -125,12 +141,12 @@ ADAPTED means selected useful concepts migrated into merged successor code, not 
 | `tasks/statususer.d` | Future ERP Project/Task context | REFERENCE — task/approval metadata; no active workflow |
 | `tasks/task.d` | Future ERP Project/Task context | REFERENCE — task/approval metadata; no active workflow |
 
-## Remaining gates
+## Follow-up outside the retired repository
 
-- Validate destination main CI for the exact merged revisions, and later published package consumers.
-- Review actual source-level/deployment/external consumers before retirement.
+- Main CI and current successor configuration/deployment checks passed. Published-package consumers, unindexed source imports and external/legacy deployments remain outside the verified scope; retain the repository's history and clone access through reversible archival rather than deletion.
+- Future functional work is tracked in [Neko ERP issue #23](https://github.com/UIMSolutions/neko-erp/issues/23).
 - Track production CRM pipeline and billing separately: authorization, tenant scope, reference integrity, storage, lifecycle, audit, import, invoice number/tax/payment semantics. The new domain-only models are deliberately not production workflows.
 - Decide whether project/PSA, task, competitor or vendor-specific metadata requirements are still needed. Do not transplant empty shells merely to retain names.
-- Preserve the historical repository and license. Once the gates are met, mark consolidation complete and archive rather than irreversibly delete it.
+- Preserve the historical repository, branches, tags and license as a read-only archive; do not irreversibly delete it. No active development should continue here.
 
 This documentation change does not remove any code, release tag or test.
